@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class CellulareTest {
 
     public static void main(String args[]) {
-        
+
         Scanner inputNumeri = new Scanner(System.in);
         Scanner inputTesto = new Scanner(System.in);
 
@@ -35,11 +35,14 @@ public class CellulareTest {
                     mioCellulare.impostaTariffa(tariffa);
                     break;
                 case 3:
-                    System.out.print("Digita il numero da comporre: ");
-                    String numero = inputTesto.nextLine();
-                    System.out.print("Digita i minuti di durata desiderati: ");
-                    int minuti = inputNumeri.nextInt();
-                    mioCellulare.chiama(numero, minuti);
+                    boolean puoChiamare = mioCellulare.verificaCreditoETariffa();
+                    if (puoChiamare) {
+                        System.out.print("Digita il numero da comporre: ");
+                        String numero = inputTesto.nextLine();
+                        System.out.print("Digita i minuti di durata desiderati: ");
+                        int minuti = inputNumeri.nextInt();
+                        mioCellulare.chiama(numero, minuti);
+                    }
                     break;
                 case 4:
                     mioCellulare.visualizzaCredito();
@@ -57,8 +60,10 @@ public class CellulareTest {
                     System.out.println("Scelta non valida!");
             } // fine dello switch
 
-        } while (scelta != 7); 
+        } while (scelta != 7);
 
-    } 
+        System.exit(0);
 
-} 
+    }
+
+}

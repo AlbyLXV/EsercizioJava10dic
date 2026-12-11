@@ -2,12 +2,10 @@ package dic10;
 
 public class Cellulare {
 
-    
     private double creditoDisponibile;
     private int chiamateEffettuate;
     private double tariffa;
 
-    
     public void ricarica(int importo) {
         if (importo == 5) {
             creditoDisponibile += importo;
@@ -21,26 +19,34 @@ public class Cellulare {
         } else {
             System.out.println("Importo non valido! Puoi ricaricare solo 5, 10 o 25 euro.");
         }
-    } 
+    }
 
-    
     public void impostaTariffa(double centesimiAlMinuto) {
         if (centesimiAlMinuto > 0) {
-            
             tariffa = centesimiAlMinuto / 100.0;
             System.out.println("SMS: Tariffa impostata a " + centesimiAlMinuto + " centesimi/minuto.");
         } else {
             System.out.println("Tariffa non valida!");
         }
-    } 
+    }
 
-    
-    public void chiama(String numero, int minuti) {
+    public boolean verificaCreditoETariffa() {
+        boolean valido = true;
+
         if (creditoDisponibile <= 0) {
             System.out.println("SMS: Credito insufficiente! Ricarica per chiamare.");
-        } else if (tariffa <= 0) {
+            valido = false;
+        }
+        if (tariffa <= 0) {
             System.out.println("Nessuna tariffa attiva! Imposta prima una tariffa.");
-        } else if (minuti <= 0) {
+            valido = false;
+        }
+
+        return valido;
+    }
+
+    public void chiama(String numero, int minuti) {
+        if (minuti <= 0) {
             System.out.println("Durata chiamata non valida!");
         } else {
             double costoChiamata = minuti * tariffa;
@@ -56,22 +62,19 @@ public class Cellulare {
                 System.out.println("SMS: Credito residuo: 0.0 euro.");
             }
         }
-    } 
+    }
 
-    
     public void visualizzaCredito() {
         System.out.println("Credito disponibile: " + creditoDisponibile + " euro.");
-    } 
+    }
 
-    
     public void visualizzaChiamate() {
         System.out.println("Chiamate effettuate: " + chiamateEffettuate);
-    } 
+    }
 
-    
     public void azzeraChiamate() {
         chiamateEffettuate = 0;
         System.out.println("Conferma: il contatore delle chiamate effettuate e' stato azzerato.");
-    } 
+    }
 
-} 
+}
